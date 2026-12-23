@@ -29,7 +29,8 @@ async def bao_ve(request: Request, goi_tiep):
         return JSONResponse({'loi': 'Yêu cầu không hợp lệ'}, status_code=403)
     tra_loi = await goi_tiep(request)
     tra_loi.headers['X-Content-Type-Options'] = 'nosniff'
-    tra_loi.headers['Content-Security-Policy'] = "default-src 'self'; style-src 'self' 'unsafe-inline'"
+    tra_loi.headers['Content-Security-Policy'] = ("default-src 'self'; font-src https://fonts.gstatic.com; "
+                                                   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com")
     return tra_loi
 
 

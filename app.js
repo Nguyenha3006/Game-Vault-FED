@@ -71,14 +71,25 @@ const bang = (cot, dong) => h('div', { class: 'bang' }, h('table', {},
   h('tr', {}, cot.map((c) => h('th', {}, c))), dong.map((d) => h('tr', {}, d.map((x) => h('td', {}, x))))));
 const ngay = (s) => (s ? new Date(s).toLocaleDateString('vi-VN') : '');
 const nhan = (s) => h('span', { class: 'nhan' }, s);
-const trong = (s) => h('p', { class: 'mo' }, s);
+const trong = (s) => h('div', { class: 'rong' }, s);
+
+// Ảnh bìa vẽ bằng màu và biểu tượng theo thể loại
+const BIA = { 'Đố vui': ['❓', '#ffd86f', '#fc9a6b'], 'Giải đố': ['🧩', '#8ee4af', '#4bb8c9'],
+  'Mô phỏng': ['🔬', '#8ec5fc', '#a78bfa'], 'Nhập vai': ['🗺️', '#ffb3c7', '#c084fc'], 'Thẻ bài': ['🃏', '#c3b5ff', '#7c9cff'] };
+function anhBia(g, lop) {
+  const [bieuTuong, m1, m2] = BIA[g.tenTL] || ['🎮', '#c3b5ff', '#ff9ebb'];
+  return h('div', { class: 'anh' + (lop ? ' ' + lop : ''), style: `--m1:${m1};--m2:${m2}`, 'aria-hidden': 'true' }, bieuTuong);
+}
 
 function theGame(g) {
-  return h('div', { class: 'the' },
-    h('h2', {}, h('a', { href: '#/game/' + g.maGame }, g.tenGame)),
-    h('div', { class: 'hang' }, nhan(g.tenTL || '?'), nhan(g.tenMH || '?'), g.doTuoi ? nhan(g.doTuoi + ' tuổi') : null),
-    h('div', { class: 'mo' }, g.moTa),
-    h('div', { class: 'mo' }, `★ ${g.diemTB} · ${g.luotTai} lượt tải · ${g.tenNguoiDang}`));
+  return h('a', { class: 'the', href: '#/game/' + g.maGame },
+    anhBia(g),
+    h('div', { class: 'than' },
+      h('h2', {}, g.tenGame),
+      h('div', { class: 'hang' }, nhan(g.tenTL || '?'), nhan(g.tenMH || '?'), g.doTuoi ? nhan(g.doTuoi + ' tuổi') : null),
+      h('div', { class: 'mo' }, g.moTa),
+      h('div', { class: 'so' }, h('span', { class: 'sao' }, g.diemTB ? `★ ${g.diemTB}` : '☆ Chưa chấm'),
+        h('span', {}, `⬇ ${g.luotTai}`), h('span', {}, g.tenNguoiDang))));
 }
 
 // ---------- ManHinhTimKiem (UC-03)
@@ -86,15 +97,18 @@ let boLocDangChon = { tuKhoa: '', maTL: 0, maMH: 0, doTuoi: '', diem: 0, trang: 
 async function ManHinhTimKiem() {
   const b = boLocDangChon;
   const [loc, kq] = await Promise.all([api('boloc'), api('game?' + new URLSearchParams(b))]);
-  const doi = (moi) => { boLocDangChon = { ...b, ...moi }; ve(); };
-  return [h('h1', {}, 'Kho game'),
-    form((f) => doi({ ...giaTri(f), trang: 1 }), h('div', { class: 'the hang' },
-      h('input', { name: 'tuKhoa', placeholder: 'Từ khóa', value: b.tuKhoa }),
-      chon('maTL', [[0, 'Mọi thể loại'], ...loc.theLoai.map((x) => [x.ma, x.ten])], b.maTL),
+  const doi = (moiLoc) => { boLocDangChon = { ...b, ...moiLoc }; ve(); };
+  const chip = (ma, ten) => nut(ten, () => doi({ maTL: ma, trang: 1 }), String(b.maTL) === String(ma) ? 'chon' : '');
+  return [h('section', { class: 'biaLon' },
+    h('h1', {}, 'Học mà chơi, chơi mà học'),
+    h('p', {}, 'Tìm game giáo dục do sinh viên và giảng viên trong khoa chia sẻ.'),
+    form((f) => doi({ ...giaTri(f), trang: 1 }), h('div', { class: 'timKiem' },
+      h('input', { name: 'tuKhoa', placeholder: '🔎 Bạn muốn học gì hôm nay?', value: b.tuKhoa, 'aria-label': 'Từ khóa' }),
       chon('maMH', [[0, 'Mọi môn học'], ...loc.monHoc.map((x) => [x.ma, x.ten])], b.maMH),
       chon('doTuoi', [['', 'Mọi độ tuổi'], ...loc.doTuoi.map((x) => [x, x])], b.doTuoi),
       chon('diem', [[0, 'Mọi điểm'], [3, 'Từ 3★'], [4, 'Từ 4★']], b.diem),
-      h('button', {}, 'Tìm'))),
+      h('button', {}, 'Tìm game')))),
+    h('div', { class: 'chips' }, chip(0, '✨ Tất cả'), loc.theLoai.map((x) => chip(x.ma, `${(BIA[x.ten] || ['🎮'])[0]} ${x.ten}`))),
     kq.tong ? h('div', { class: 'luoi' }, kq.game.map(theGame)) : trong('Không tìm thấy game. Hãy bỏ bớt bộ lọc.'),
     kq.soTrang > 1 ? h('div', { class: 'hang' },
       Array.from({ length: kq.soTrang }, (_, i) => nut(String(i + 1), () => doi({ trang: i + 1 }),
@@ -106,7 +120,9 @@ async function ManHinhChiTietGame(ma) {
   const d = await api('game/' + ma);
   const g = d.game;
   const dungDuoc = toi && toi.vaiTro !== 'QUAN_TRI' && g.trangThai === 'DaDang';
-  return [h('h1', {}, g.tenGame),
+  return [h('a', { href: '#/' }, '← Kho game'),
+    anhBia(g, 'to'),
+    h('h1', {}, g.tenGame),
     h('div', { class: 'the' },
       h('div', { class: 'hang' }, nhan(TRANG_THAI[g.trangThai]), nhan(g.tenTL || '?'), nhan(g.tenMH || '?')),
       h('p', {}, g.moTa),
@@ -137,12 +153,23 @@ async function ManHinhChiTietGame(ma) {
 
 // ---------- ManHinhDangNhap (UC-02), ManHinhDangKy (UC-01)
 async function ManHinhDangNhap() {
-  return h('div', { class: 'the hep' }, h('h1', {}, 'Đăng nhập'),
+  const the = h('div', { class: 'the hep' }, h('h1', {}, '👋 Chào mừng bạn'),
     form((f) => lam(async () => { await api('dangnhap', 'POST', giaTri(f)); location.hash = '#/'; }, 'Đã đăng nhập', false),
       o('Email trường', 'email', { type: 'email', required: true }),
       o('Mật khẩu', 'matKhau', { type: 'password', required: true }),
       h('button', {}, 'Đăng nhập')),
     h('p', {}, 'Chưa có tài khoản? ', h('a', { href: '#/dangky' }, 'Đăng ký')));
+  // Bản demo: bấm một nút để điền sẵn tài khoản thử
+  if (window.LA_DEMO) {
+    const f = the.querySelector('form');
+    the.append(h('div', { class: 'thu' }, 'Vào thử với vai:',
+      [['Sinh viên', 'svx'], ['Giảng viên', 'gva'], ['Quản trị', 'admin']].map(([t, e]) => nut(t, () => {
+        f.email.value = e + '@khcngd.test';
+        f.matKhau.value = 'Demo@2026';
+        f.requestSubmit();
+      }, 'phu'))));
+  }
+  return the;
 }
 
 async function ManHinhDangKy() {
@@ -344,7 +371,8 @@ function veMenu(trang) {
   if (toi) muc.push(['thongbao', `Thông báo${chuaDoc ? ` (${chuaDoc})` : ''}`]);
   document.getElementById('menu').replaceChildren(...muc.map(([k, t]) => h('a', { href: '#/' + k, class: k === trang ? 'dang' : '' }, t)));
   document.getElementById('taikhoan').replaceChildren(toi
-    ? h('div', { class: 'hang' }, `${toi.hoTen} (${VAI_TRO[toi.vaiTro]})`,
+    ? h('div', { class: 'hang' }, h('span', { class: 'avatar', 'aria-hidden': 'true' }, toi.hoTen.trim().split(' ').pop()[0]),
+      h('span', { class: 'ten' }, toi.hoTen, h('small', {}, VAI_TRO[toi.vaiTro])),
       nut('Đăng xuất', () => lam(async () => { await api('dangxuat', 'POST'); location.hash = '#/'; }, 'Đã đăng xuất'), 'phu'))
     : h('a', { class: 'nut', href: '#/dangnhap' }, 'Đăng nhập'));
 }

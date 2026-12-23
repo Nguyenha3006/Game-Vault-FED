@@ -6,22 +6,31 @@
   const thanh = document.getElementById('thanhdemo');
   const trangThai = document.getElementById('demotrangthai');
   let py;
+  window.LA_DEMO = true;
+
+  const cho = document.createElement('div');
+  cho.className = 'manCho';
+  cho.innerHTML = '<div class="hop"><div class="nhay">🎮</div><h2>Đang mở kho game…</h2>'
+    + '<div class="thanh"><i style="width:5%"></i></div><p class="mo"></p></div>';
+  document.body.append(cho);
+  const moTaCho = cho.querySelector('p');
 
   const luu = (tuO) => new Promise((ok, loi) => py.FS.syncfs(tuO, (e) => (e ? loi(e) : ok())));
 
-  // Báo đang ở bước nào; bước nào quá 45 giây thì nói rõ để người dùng biết chỗ kẹt
+  // Báo tiến độ; bước nào quá 45 giây thì nói rõ để người dùng biết chỗ kẹt
   let henCham;
-  function buoc(ten) {
+  function buoc(so, ten) {
     clearTimeout(henCham);
-    trangThai.textContent = 'Đang khởi động: ' + ten + '…';
+    cho.querySelector('.thanh i').style.width = so * 25 - 10 + '%';
+    moTaCho.textContent = 'Bước ' + so + '/4: ' + ten + '. Lần đầu mất vài chục giây.';
     henCham = setTimeout(() => {
-      trangThai.textContent = 'Kẹt ở bước "' + ten + '". Thử tắt chặn quảng cáo cho trang này, tải lại (Ctrl+F5) '
+      moTaCho.textContent = 'Kẹt ở bước "' + ten + '". Thử tắt chặn quảng cáo cho trang này, tải lại (Ctrl+F5) '
         + 'hoặc mở bằng Chrome/Edge.';
     }, 45000);
   }
 
   async function chuanBi() {
-    buoc('1/4 tải Python từ cdn.jsdelivr.net');
+    buoc(1, 'tải bộ chạy từ cdn.jsdelivr.net');
     await new Promise((ok, loi) => {
       const s = document.createElement('script');
       s.src = PYODIDE + 'pyodide.js';
@@ -29,14 +38,14 @@
       s.onerror = () => loi(new Error('Không tải được Pyodide. Kiểm tra mạng rồi tải lại trang.'));
       document.head.append(s);
     });
-    buoc('2/4 chạy Python (tải khoảng 10 MB)');
+    buoc(2, 'khởi động Python (khoảng 10 MB)');
     py = await window.loadPyodide({ indexURL: PYODIDE });
     await py.loadPackage('sqlite3');
-    buoc('3/4 mở bộ nhớ trình duyệt');
+    buoc(3, 'mở bộ nhớ trình duyệt');
     py.FS.mkdir('/data');
     py.FS.mount(py.FS.filesystems.IDBFS, {}, '/data');
     await luu(true);
-    buoc('4/4 nạp mã và dữ liệu');
+    buoc(4, 'nạp mã và dữ liệu');
     const tep = await (await fetchThat('tep.json')).json();
     for (const t of tep) {
       const r = await fetchThat(t);
@@ -49,11 +58,11 @@
     py.globals.get('trinh_duyet').khoi_dong(location.origin + location.pathname.replace(/\/$/, ''));
     await luu(false);
     clearTimeout(henCham);
-    trangThai.textContent = 'Sẵn sàng.';
+    cho.remove();
   }
 
   const sanSang = chuanBi();
-  sanSang.catch((e) => { clearTimeout(henCham); trangThai.textContent = 'Lỗi khởi động: ' + e.message; });
+  sanSang.catch((e) => { clearTimeout(henCham); moTaCho.textContent = 'Lỗi khởi động: ' + e.message; });
 
   // Xếp hàng để hai yêu cầu không cùng ghi xuống bộ nhớ trình duyệt
   let hang = Promise.resolve();
