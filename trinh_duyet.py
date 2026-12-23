@@ -66,7 +66,7 @@ def dich_sql(sql):
 
 class CSDL:
     def __init__(self):
-        self.kn = sqlite3.connect(DU_LIEU / 'gamevault_v3.db', detect_types=sqlite3.PARSE_DECLTYPES)
+        self.kn = sqlite3.connect(DU_LIEU / 'gamevault_v4.db', detect_types=sqlite3.PARSE_DECLTYPES)
         self.kn.execute('PRAGMA foreign_keys=ON')
         self.kn.create_function('like', 2, _like)
 
@@ -207,6 +207,7 @@ _modun('fastapi.staticfiles', StaticFiles=lambda **_: None)
 import main  # noqa: E402
 import cau_hinh  # noqa: E402
 import khoi_tao  # noqa: E402
+import du_lieu_mo_rong  # noqa: E402
 from repository import KhoDuLieu  # noqa: E402
 
 COOKIE = {}
@@ -219,7 +220,7 @@ def khoi_dong(dia_chi):
     phien = DU_LIEU / 'phien.json'
     if phien.exists():
         COOKIE.update(json.loads(phien.read_text()))
-    if (DU_LIEU / 'gamevault_v3.db').exists():
+    if (DU_LIEU / 'gamevault_v4.db').exists():
         return
     luoc_do = (GOC / 'database' / 'schema.sql').read_text(encoding='utf-8')
     luoc_do = luoc_do.replace('INT IDENTITY PRIMARY KEY', 'INTEGER PRIMARY KEY AUTOINCREMENT')
@@ -227,10 +228,11 @@ def khoi_dong(dia_chi):
     try:
         db.kn.executescript(luoc_do.replace(' INCLUDE (tenGame)', ''))
         khoi_tao.nap_du_lieu(KhoDuLieu(db))
+        du_lieu_mo_rong.them_du_lieu(KhoDuLieu(db))
         db.commit()
     except Exception:
         db.dong()
-        (DU_LIEU / 'gamevault_v3.db').unlink()
+        (DU_LIEU / 'gamevault_v4.db').unlink()
         raise
     db.dong()
 
