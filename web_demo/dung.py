@@ -10,15 +10,16 @@ dich.mkdir(parents=True, exist_ok=True)
 
 tep = [f'server/{p.relative_to(GOC / "server").as_posix()}' for p in sorted((GOC / 'server').rglob('*.py'))
        if p.name != 'db.py']
-tep += ['database/schema.sql', 'database/khoi_tao.py', 'database/tro_choi.py']
+tep += ['database/schema.sql', 'database/khoi_tao.py', 'database/tro_choi.py', 'database/du_lieu_mo_rong.py']
 for t in tep:
     (dich / t).parent.mkdir(parents=True, exist_ok=True)
     shutil.copy(GOC / t, dich / t)
 # khoi_tao.py được nạp như một mô-đun nằm cạnh trinh_duyet.py
 shutil.copy(GOC / 'database' / 'khoi_tao.py', dich / 'khoi_tao.py')
 shutil.copy(GOC / 'database' / 'tro_choi.py', dich / 'tro_choi.py')
+shutil.copy(GOC / 'database' / 'du_lieu_mo_rong.py', dich / 'du_lieu_mo_rong.py')
 shutil.copy(GOC / 'web_demo' / 'trinh_duyet.py', dich / 'trinh_duyet.py')
-tep += ['khoi_tao.py', 'tro_choi.py', 'trinh_duyet.py']
+tep += ['khoi_tao.py', 'tro_choi.py', 'du_lieu_mo_rong.py', 'trinh_duyet.py']
 (dich / 'tep.json').write_text(json.dumps(tep), encoding='utf-8')
 
 for t in ('app.js', 'style.css'):

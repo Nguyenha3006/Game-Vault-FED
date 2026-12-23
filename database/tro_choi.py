@@ -1,4 +1,4 @@
-"""Bảy game mini (HTML + JavaScript, chạy không cần mạng) làm tệp mẫu cho dữ liệu mô phỏng."""
+"""Các game mini (HTML + JavaScript, chạy không cần mạng) làm tệp mẫu cho dữ liệu mô phỏng."""
 import json
 
 KHUNG = """<!DOCTYPE html>
@@ -101,6 +101,18 @@ GAME = {
     'Game bị báo cáo': _trac_nghiem([
         ('Dùng lại hình ảnh của người khác cần làm gì?', ['Xin phép và ghi nguồn', 'Cứ dùng'], 0),
         ('Sao chép cả game của bạn rồi đăng tên mình là?', ['Bình thường', 'Vi phạm'], 1)]),
+    'Đấu trường bảng cửu chương': _trac_nghiem([('6 × 7 = ?', ['42', '36', '48'], 0), ('8 × 9 = ?', ['63', '72', '81'], 1), ('7 × 7 = ?', ['45', '56', '49'], 2), ('9 × 6 = ?', ['54', '52', '56'], 0), ('8 × 4 = ?', ['28', '32', '36'], 1)], dua=True),
+    'Thám tử hình học': _trac_nghiem([('Hình có 4 cạnh bằng nhau và 4 góc vuông?', ['Hình vuông', 'Hình thoi', 'Hình thang'], 0), ('Tổng ba góc của tam giác?', ['90°', '180°', '360°'], 1), ('Hình nào không có cạnh?', ['Tam giác', 'Ngũ giác', 'Hình tròn'], 2), ('Diện tích chữ nhật 3 × 5?', ['15', '16', '8'], 0)]),
+    'Chợ phiên tiền Việt': _trac_nghiem([('Mua 2 quyển vở giá 8.000đ, đưa 20.000đ. Tiền thừa?', ['4.000đ', '12.000đ', '2.000đ'], 0), ('3 bút giá 5.000đ một cây hết bao nhiêu?', ['10.000đ', '15.000đ', '20.000đ'], 1), ('Đưa 50.000đ mua món 35.000đ, thừa?', ['25.000đ', '10.000đ', '15.000đ'], 2)]),
+    'Biệt đội gỡ lỗi': _trac_nghiem([('Muốn lặp 5 lần mà viết lặp 4 lần là lỗi gì?', ['Lỗi logic', 'Lỗi mạng', 'Lỗi phần cứng'], 0), ('x = 2; x = x + 3. x bằng?', ['2', '5', '23'], 1), ('Vòng lặp không bao giờ dừng gọi là?', ['Lặp đôi', 'Lặp ngược', 'Lặp vô hạn'], 2), ('Bước đầu khi gặp lỗi?', ['Đọc thông báo lỗi', 'Xóa hết viết lại'], 0)]),
+    'Nhà thám hiểm Internet': _trac_nghiem([('Trang lạ hỏi mật khẩu email, em làm gì?', ['Không nhập', 'Nhập cho nhanh'], 0), ('Wi-Fi công cộng có nên đăng nhập ngân hàng?', ['Nên', 'Không nên'], 1), ('Thấy tin chưa rõ nguồn?', ['Chia sẻ ngay', 'Kiểm tra trước'], 1), ('Mật khẩu nào mạnh hơn?', ['123456', 'Vo!7tr@ng-Xanh'], 1)]),
+    'Vòng quanh Hệ Mặt Trời': _trac_nghiem([('Hành tinh gần Mặt Trời nhất?', ['Sao Thủy', 'Sao Kim', 'Sao Hỏa'], 0), ('Hành tinh lớn nhất?', ['Sao Thổ', 'Sao Mộc', 'Trái Đất'], 1), ('"Hành tinh đỏ" là?', ['Sao Kim', 'Sao Mộc', 'Sao Hỏa'], 2), ('Trái Đất quay quanh Mặt Trời mất khoảng?', ['365 ngày', '30 ngày', '24 giờ'], 0)], dua=True),
+    'Lực và chuyển động': _trac_nghiem([('Đẩy mạnh hơn thì xe (cùng khối lượng)?', ['Tăng tốc nhanh hơn', 'Chậm lại'], 0), ('Lực kéo vật rơi xuống là?', ['Ma sát', 'Trọng lực', 'Đàn hồi'], 1), ('Đơn vị của lực?', ['Mét', 'Giây', 'Niutơn'], 2), ('Ma sát thường làm vật?', ['Chậm dần', 'Nhanh dần'], 0)]),
+    'English Shopping Day': _trac_nghiem([('"How much is it?" dùng để hỏi?', ['Giá tiền', 'Giờ giấc', 'Tên'], 0), ('"I would ___ a coffee."', ['likes', 'like', 'liking'], 1), ('"Receipt" nghĩa là?', ['công thức', 'thực đơn', 'hóa đơn'], 2), ('"Can I try it on?" nghĩa là?', ['Cho tôi mặc thử', 'Giảm giá được không'], 0)]),
+    'Ghép thì động từ': _trac_nghiem([('Yesterday I ___ to the library.', ['go', 'went', 'gone'], 1), ('She ___ TV now.', ['is watching', 'watches', 'watched'], 0), ('They ___ here since 2020.', ['live', 'are living', 'have lived'], 2), ('Tomorrow we ___ a test.', ['will have', 'had', 'have had'], 0)]),
+    'Quản lý thời gian': _trac_nghiem([('Việc gấp và quan trọng nên?', ['Làm ngay', 'Để cuối tuần'], 0), ('Chia việc lớn thành việc nhỏ giúp?', ['Rối hơn', 'Dễ bắt đầu hơn'], 1), ('Học tập trung 25 phút rồi nghỉ 5 phút gọi là?', ['Pomodoro', 'Marathon'], 0)]),
+    'Sơ cứu cơ bản': _trac_nghiem([('Bị bỏng nhẹ, việc đầu tiên?', ['Xả nước mát', 'Bôi kem đánh răng'], 0), ('Chảy máu cam nên?', ['Ngửa đầu ra sau', 'Hơi cúi đầu, bóp cánh mũi'], 1), ('Số gọi cấp cứu y tế ở Việt Nam?', ['115', '113', '114'], 0)]),
+    'Thiết kế luật chơi': _trac_nghiem([('Yếu tố nào cho người chơi biết cần đạt gì?', ['Mục tiêu', 'Màu nền'], 0), ('Phản hồi trong game học tập giúp?', ['Người học biết đúng sai', 'Tải nhanh hơn'], 0), ('Độ khó nên?', ['Tăng dần', 'Khó nhất ngay đầu'], 0), ('Game học tập phải gắn với?', ['Mục tiêu học tập', 'Quảng cáo'], 0)]),
 }
 
 

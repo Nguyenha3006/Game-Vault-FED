@@ -290,8 +290,15 @@ async function ManHinhThongKe(maHP) {
   if (!hp.length) return trong('Bạn chưa phụ trách học phần nào.');
   const chonHP = maHP || hp[0].maHP;
   const ds = await api(`hocphan/${encodeURIComponent(chonHP)}/tiendo`);
+  const lop = hp.find((x) => x.maHP === chonHP) || hp[0];
+  const conGiao = ds.filter((g) => g.trangThai !== 'DaHuy');
+  const trungBinh = conGiao.length ? Math.round(conGiao.reduce((t, g) => t + g.tiLe, 0) / conGiao.length) : 0;
+  const hopChon = h('select', { onchange: (ev) => { location.hash = '#/thongke/' + ev.target.value; } },
+    hp.map((x) => h('option', { value: x.maHP, selected: x.maHP === chonHP }, `${x.maHP} · ${x.tenHP} (${x.soSV} SV)`)));
   return [h('h1', {}, 'Tiến độ học phần'),
-    h('div', { class: 'hang' }, hp.map((x) => h('a', { class: 'nut' + (x.maHP === chonHP ? '' : ' phu'), href: '#/thongke/' + x.maHP }, x.tenHP))),
+    h('div', { class: 'the' }, h('label', {}, 'Chọn học phần', hopChon),
+      h('p', { class: 'mo' }, `${lop.soSV} sinh viên · ${conGiao.length} game đang giao`
+        + (conGiao.length ? ` · tiến độ trung bình ${trungBinh}%` : ''))),
     ds.length ? null : trong('Học phần chưa giao game nào.'),
     ds.map((g) => h('div', { class: 'the' },
       h('div', { class: 'hang' }, h('b', {}, g.tenGame), nhan(TRANG_THAI[g.trangThai]), h('span', { class: 'mo' }, 'Hạn ' + ngay(g.hanHoanThanh))),
