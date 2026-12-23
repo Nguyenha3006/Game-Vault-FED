@@ -46,9 +46,9 @@
     py.FS.mount(py.FS.filesystems.IDBFS, {}, '/data');
     await luu(true);
     buoc(4, 'nạp mã và dữ liệu');
-    const tep = await (await fetchThat('tep.json')).json();
+    const tep = await (await fetchThat('tep.json', { cache: 'no-cache' })).json();
     for (const t of tep) {
-      const r = await fetchThat(t);
+      const r = await fetchThat(t, { cache: 'no-cache' });
       if (!r.ok) throw new Error('Thiếu tệp ' + t);
       const thuMuc = '/app/' + t.split('/').slice(0, -1).join('/');
       py.FS.mkdirTree(thuMuc);
