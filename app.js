@@ -135,8 +135,8 @@ async function ManHinhChiTietGame(ma) {
           () => lam(() => api(`game/${ma}/yeuthich`, 'POST')), 'phu') : null,
         !toi ? h('a', { class: 'nut', href: '#/dangnhap' }, 'Đăng nhập để tải') : null)),
     h('h2', {}, 'Phiên bản'),
-    bang(['Phiên bản', 'Dung lượng', 'Trạng thái', 'Ngày tạo'], d.phienBan.map((p) =>
-      [p.soPhienBan, `${(p.dungLuong / 1024).toFixed(1)} KB`, TRANG_THAI[p.trangThai], ngay(p.ngayTao)])),
+    bang(['Phiên bản', 'Tệp', 'Dung lượng', 'Trạng thái', 'Ngày tạo'], d.phienBan.map((p) =>
+      [p.soPhienBan, p.tenTepGoc, `${(p.dungLuong / 1024).toFixed(1)} KB`, TRANG_THAI[p.trangThai], ngay(p.ngayTao)])),
     h('h2', {}, 'Đánh giá và bình luận'),
     dungDuoc ? form((f) => lam(() => api(`game/${ma}/danhgia`, 'POST',
       { soSao: Number(f.soSao.value), noiDung: f.noiDung.value }), 'Đã ghi nhận đánh giá'),

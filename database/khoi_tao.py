@@ -18,6 +18,8 @@ import pyodbc  # noqa: E402
 import cau_hinh  # noqa: E402
 from db import CSDL, chuoi_ket_noi  # noqa: E402
 from repository import KhoDuLieu  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from tro_choi import trang_game  # noqa: E402
 from tien_ich import KhoTep, bam_mat_khau  # noqa: E402
 
 MAT_KHAU_DEMO = 'Demo@2026'      # chỉ dùng cho bản chạy thử trên máy
@@ -26,7 +28,8 @@ MAT_KHAU_DEMO = 'Demo@2026'      # chỉ dùng cho bản chạy thử trên máy
 def tao_zip(ten):
     b = io.BytesIO()
     with zipfile.ZipFile(b, 'w') as z:
-        z.writestr('doc_toi.txt', f'Tệp mô phỏng của game "{ten}".')
+        z.writestr('doc_toi.txt', f'Game mẫu "{ten}": giải nén rồi mở index.html bằng trình duyệt.')
+        z.writestr('index.html', trang_game(ten))
     b.seek(0)
     return b
 
@@ -58,7 +61,7 @@ def nap_du_lieu(kho):
 
     def game(ten, the_loai, mon, nguoi_dang, trang_thai, mo_ta, do_tuoi='18+', nguoi_duyet=None):
         ma = kho.them_game(tenGame=ten, moTa=mo_ta, mucTieuHocTap=f'Củng cố kiến thức môn {mon} qua trò chơi.',
-                           huongDan='Giải nén tệp và mở theo tệp đọc tôi.', doTuoi=do_tuoi, maTL=tl[the_loai],
+                           huongDan='Tải xuống, giải nén rồi mở tệp index.html bằng trình duyệt.', doTuoi=do_tuoi, maTL=tl[the_loai],
                            maMH=mh[mon], trangThai=trang_thai, maNguoiDang=nguoi_dang, maNguoiDuyet=nguoi_duyet)
         ten_tep, kich_thuoc, duoi = KhoTep().luu(tao_zip(ten), 'game.zip')
         pb = kho.them_phien_ban(maGame=ma, soPhienBan='1.0', duongDanTep=ten_tep, tenTepGoc=f'game_{ma}.zip',
