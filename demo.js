@@ -9,7 +9,19 @@
 
   const luu = (tuO) => new Promise((ok, loi) => py.FS.syncfs(tuO, (e) => (e ? loi(e) : ok())));
 
+  // Báo đang ở bước nào; bước nào quá 45 giây thì nói rõ để người dùng biết chỗ kẹt
+  let henCham;
+  function buoc(ten) {
+    clearTimeout(henCham);
+    trangThai.textContent = 'Đang khởi động: ' + ten + '…';
+    henCham = setTimeout(() => {
+      trangThai.textContent = 'Kẹt ở bước "' + ten + '". Thử tắt chặn quảng cáo cho trang này, tải lại (Ctrl+F5) '
+        + 'hoặc mở bằng Chrome/Edge.';
+    }, 45000);
+  }
+
   async function chuanBi() {
+    buoc('1/4 tải Python từ cdn.jsdelivr.net');
     await new Promise((ok, loi) => {
       const s = document.createElement('script');
       s.src = PYODIDE + 'pyodide.js';
@@ -17,11 +29,14 @@
       s.onerror = () => loi(new Error('Không tải được Pyodide. Kiểm tra mạng rồi tải lại trang.'));
       document.head.append(s);
     });
+    buoc('2/4 chạy Python (tải khoảng 10 MB)');
     py = await window.loadPyodide({ indexURL: PYODIDE });
     await py.loadPackage('sqlite3');
+    buoc('3/4 mở bộ nhớ trình duyệt');
     py.FS.mkdir('/data');
     py.FS.mount(py.FS.filesystems.IDBFS, {}, '/data');
     await luu(true);
+    buoc('4/4 nạp mã và dữ liệu');
     const tep = await (await fetchThat('tep.json')).json();
     for (const t of tep) {
       const r = await fetchThat(t);
@@ -33,11 +48,12 @@
     py.runPython("import sys; sys.path.insert(0, '/app'); import trinh_duyet");
     py.globals.get('trinh_duyet').khoi_dong(location.origin + location.pathname.replace(/\/$/, ''));
     await luu(false);
+    clearTimeout(henCham);
     trangThai.textContent = 'Sẵn sàng.';
   }
 
   const sanSang = chuanBi();
-  sanSang.catch((e) => { trangThai.textContent = 'Lỗi khởi động: ' + e.message; });
+  sanSang.catch((e) => { clearTimeout(henCham); trangThai.textContent = 'Lỗi khởi động: ' + e.message; });
 
   // Xếp hàng để hai yêu cầu không cùng ghi xuống bộ nhớ trình duyệt
   let hang = Promise.resolve();
