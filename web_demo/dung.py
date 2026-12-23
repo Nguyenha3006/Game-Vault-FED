@@ -23,11 +23,8 @@ tep += ['khoi_tao.py', 'trinh_duyet.py']
 for t in ('app.js', 'style.css'):
     shutil.copy(GOC / 'client' / t, dich / t)
 shutil.copy(GOC / 'web_demo' / 'demo.js', dich / 'demo.js')
-thanh = ('<div id="thanhdemo" style="padding:8px 16px;background:#fff4d6;color:#333;font-size:14px">'
-         '<b>Bản demo chạy trong trình duyệt</b> (SQLite thay SQL Server, dữ liệu mô phỏng, lưu trên máy bạn). '
-         'Đăng nhập thử: admin@khcngd.test, gva@khcngd.test, svx@khcngd.test, mật khẩu Demo@2026. '
-         '<button type="button" id="demolammoi">Làm mới dữ liệu</button> '
-         '<span id="demotrangthai">Đang khởi động, lần đầu mất vài chục giây…</span></div>')
+thanh = ('<div id="thanhdemo">🧪 <b>Bản demo</b>: dữ liệu mô phỏng, chỉ lưu trên máy bạn (SQLite thay SQL Server). '
+         '<button type="button" id="demolammoi">Làm mới dữ liệu</button> <span id="demotrangthai"></span></div>')
 html = (GOC / 'client' / 'index.html').read_text(encoding='utf-8')
 html = html.replace('<body>', '<body>\n  ' + thanh)
 html = html.replace('<script src="app.js"></script>', '<script src="demo.js"></script>\n  <script src="app.js"></script>')
