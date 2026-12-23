@@ -1,0 +1,1 @@
+["server/cau_hinh.py", "server/control/__init__.py", "server/control/dang_tai.py", "server/control/hoc_phan.py", "server/control/kho_game.py", "server/control/quan_tri.py", "server/control/tai_khoan.py", "server/entity.py", "server/main.py", "server/repository.py", "server/tien_ich.py", "database/schema.sql", "database/khoi_tao.py", "khoi_tao.py", "trinh_duyet.py"]
