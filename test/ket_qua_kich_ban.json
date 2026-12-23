@@ -1,0 +1,410 @@
+[
+ {
+  "ma": "TC-08A",
+  "ten": "UC-08: đăng game có tệp quá giới hạn",
+  "nguoi": "Tùng",
+  "duLieu": "Sinh viên X nhập đủ tên, mô tả, thể loại, môn học cho game \"Ghép chữ Vui học\", chọn ghepchu.zip 250 MB.",
+  "dong": [
+   [
+    "Phản hồi hệ thống",
+    "-",
+    "Từ chối, báo vượt 200 MB",
+    "HTTP 400: \"Tệp vượt quá 200 MB\""
+   ],
+   [
+    "Số bản ghi PhienBan",
+    "7",
+    "7",
+    "7"
+   ],
+   [
+    "Số thông báo",
+    "1",
+    "1",
+    "1"
+   ],
+   [
+    "Game \"Ghép chữ Vui học\"",
+    "chưa có",
+    "Chưa lưu game",
+    "Chưa lưu game"
+   ]
+  ],
+  "nguong": [
+   [
+    "Đúng 200 MB",
+    "Chấp nhận",
+    "HTTP 200 (chấp nhận)"
+   ],
+   [
+    "200 MB + 1 byte",
+    "Từ chối",
+    "HTTP 400: \"Tệp vượt quá 200 MB\""
+   ]
+  ],
+  "luc": "23/12/2026 13:28"
+ },
+ {
+  "ma": "TC-09A",
+  "ten": "UC-09: cập nhật phiên bản game đã đăng",
+  "nguoi": "Tùng",
+  "duLieu": "Sinh viên X chọn game \"Phòng thí nghiệm mạch điện\" (đã đăng, v1.0), tải bản 1.1 dung lượng 150 MB (.zip).",
+  "dong": [
+   [
+    "Phản hồi hệ thống",
+    "-",
+    "Chấp nhận",
+    "HTTP 200 (chấp nhận)"
+   ],
+   [
+    "Trạng thái PhienBan 1.1",
+    "chưa có",
+    "ChoDuyet",
+    "ChoDuyet"
+   ],
+   [
+    "Trạng thái PhienBan 1.0",
+    "DaDuyet",
+    "DaDuyet",
+    "DaDuyet"
+   ],
+   [
+    "Trạng thái game",
+    "DaDang",
+    "DaDang",
+    "DaDang"
+   ],
+   [
+    "Người dùng khác thấy phiên bản",
+    "1.0",
+    "1.0",
+    "1.0"
+   ],
+   [
+    "Số thông báo mới",
+    "0",
+    "Có thông báo cho người duyệt",
+    "4"
+   ]
+  ],
+  "nguong": [
+   [
+    "Sinh viên S01 (không phải chủ game) tải bản mới lên",
+    "Từ chối",
+    "HTTP 403: \"Bạn không phải người đăng game này\""
+   ]
+  ],
+  "luc": "23/12/2026 13:28"
+ },
+ {
+  "ma": "TC-10A",
+  "ten": "UC-10: người duyệt tự duyệt game của mình",
+  "nguoi": "Quỳnh",
+  "duLieu": "Giảng viên A bấm \"Chấp nhận\" với game \"Thẻ bài an toàn mạng\" do chính giảng viên A đăng, đang chờ duyệt.",
+  "dong": [
+   [
+    "Phản hồi hệ thống",
+    "-",
+    "Từ chối: không được duyệt game của chính mình",
+    "HTTP 403: \"Không được duyệt game của chính mình\""
+   ],
+   [
+    "Trạng thái game",
+    "ChoDuyet",
+    "ChoDuyet",
+    "ChoDuyet"
+   ],
+   [
+    "maNguoiDuyet",
+    "trống",
+    "trống",
+    "trống"
+   ],
+   [
+    "Số thông báo mới",
+    "0",
+    "0",
+    "0"
+   ]
+  ],
+  "nguong": [
+   [
+    "Giảng viên B từ chối, không ghi lý do",
+    "Từ chối thao tác",
+    "HTTP 400: \"Từ chối phải có lý do\""
+   ],
+   [
+    "Giảng viên B (khác người đăng) chấp nhận",
+    "Game thành DaDang",
+    "HTTP 200 (chấp nhận); game: DaDang"
+   ]
+  ],
+  "luc": "23/12/2026 13:28"
+ },
+ {
+  "ma": "TC-12A",
+  "ten": "UC-12: xác nhận báo cáo vi phạm",
+  "nguoi": "Quỳnh",
+  "duLieu": "Quản trị viên chọn báo cáo đang chờ của game \"Game bị báo cáo\" (đã đăng) và bấm \"Xác nhận vi phạm\".",
+  "dong": [
+   [
+    "Phản hồi hệ thống",
+    "-",
+    "Chấp nhận",
+    "HTTP 200 (chấp nhận)"
+   ],
+   [
+    "Trạng thái game",
+    "DaDang",
+    "DaAn",
+    "DaAn"
+   ],
+   [
+    "Trạng thái báo cáo",
+    "ChuaXuLy",
+    "DaXuLy",
+    "DaXuLy"
+   ],
+   [
+    "Người xử lý",
+    "trống",
+    "Quản trị viên T",
+    "Quản trị viên T"
+   ],
+   [
+    "Thông báo mới cho người đăng",
+    "0",
+    "1",
+    "1"
+   ],
+   [
+    "Thông báo mới cho người báo cáo",
+    "0",
+    "1",
+    "1"
+   ]
+  ],
+  "nguong": [
+   [
+    "Xử lý lại chính báo cáo đó",
+    "Từ chối",
+    "HTTP 409: \"Báo cáo đã được xử lý\""
+   ]
+  ],
+  "luc": "23/12/2026 13:28"
+ },
+ {
+  "ma": "TC-11A",
+  "ten": "UC-11: giao một game đã bị ẩn",
+  "nguoi": "Hà",
+  "duLieu": "Giảng viên A phụ trách HP01 giao \"Game bị báo cáo\" (đã bị ẩn vì vi phạm), hạn 30/12/2026.",
+  "dong": [
+   [
+    "Phản hồi hệ thống",
+    "-",
+    "Từ chối, báo game đã ẩn",
+    "HTTP 409: \"Game không khả dụng (trạng thái: Đã ẩn)\""
+   ],
+   [
+    "Số bản ghi GiaoGame",
+    "1",
+    "1",
+    "1"
+   ],
+   [
+    "Số thông báo mới",
+    "0",
+    "0",
+    "0"
+   ]
+  ],
+  "nguong": [
+   [
+    "Cùng dữ liệu nhưng hạn đã qua (01/01/2026)",
+    "Từ chối",
+    "HTTP 400: \"Hạn hoàn thành không được trước ngày giao\""
+   ],
+   [
+    "Giao game đang \"Đã đăng\", hạn 30/12/2026",
+    "Tạo 1 GiaoGame, báo 40 sinh viên",
+    "HTTP 200 (chấp nhận); GiaoGame +1; thông báo +40"
+   ]
+  ],
+  "luc": "23/12/2026 13:29"
+ },
+ {
+  "ma": "TC-15A",
+  "ten": "UC-15: xem tiến độ học phần",
+  "nguoi": "Hà",
+  "duLieu": "HP01 có 40 sinh viên, đã giao \"Đua xe phân số\"; 28 sinh viên đã tải, 5 người trong đó tải 2 lần.",
+  "dong": [
+   [
+    "Số LuotTai của game",
+    "33",
+    "33",
+    "33"
+   ],
+   [
+    "Số sinh viên đã tải",
+    "-",
+    "28",
+    "28"
+   ],
+   [
+    "Tổng sinh viên học phần",
+    "-",
+    "40",
+    "40"
+   ],
+   [
+    "Tỉ lệ hiển thị",
+    "-",
+    "70%",
+    "70%"
+   ],
+   [
+    "Danh sách chưa tải",
+    "-",
+    "12 sinh viên",
+    "12 sinh viên"
+   ]
+  ],
+  "nguong": [
+   [
+    "Giảng viên B (không phụ trách HP01) xem tiến độ",
+    "Từ chối",
+    "HTTP 403: \"Bạn không phụ trách học phần này\""
+   ]
+  ],
+  "luc": "23/12/2026 13:29"
+ },
+ {
+  "ma": "TC-05A",
+  "ten": "UC-05: tải lại sau 3 phút",
+  "nguoi": "Luân",
+  "duLieu": "Sinh viên S40 đã tải \"Phòng thí nghiệm mạch điện\" v1.0 cách đây 3 phút (luotTai = 11), nay tải lại.",
+  "dong": [
+   [
+    "Phản hồi hệ thống",
+    "-",
+    "Vẫn trả tệp",
+    "HTTP 200, nhận tệp 187 byte"
+   ],
+   [
+    "Số LuotTai của phiên bản",
+    "4",
+    "4",
+    "4"
+   ],
+   [
+    "luotTai của game",
+    "11",
+    "11",
+    "11"
+   ]
+  ],
+  "nguong": [
+   [
+    "Lượt trước cách 4,9 phút",
+    "luotTai = 11",
+    "luotTai = 11"
+   ],
+   [
+    "Lượt trước cách 5,1 phút",
+    "luotTai = 12",
+    "luotTai = 12"
+   ]
+  ],
+  "luc": "23/12/2026 13:29"
+ },
+ {
+  "ma": "TC-06A",
+  "ten": "UC-06: sửa đánh giá từ 4 sao xuống 2 sao",
+  "nguoi": "Cường",
+  "duLieu": "Game \"Đua xe phân số\" có hai đánh giá: A = 5 sao, B = 4 sao (trung bình 4,5). B đổi thành 2 sao.",
+  "dong": [
+   [
+    "Phản hồi hệ thống",
+    "-",
+    "Chấp nhận",
+    "HTTP 200 (chấp nhận)"
+   ],
+   [
+    "Số bản ghi DanhGia của game",
+    "2",
+    "2",
+    "2"
+   ],
+   [
+    "Số sao của B",
+    "4",
+    "2",
+    "2"
+   ],
+   [
+    "Điểm trung bình",
+    "4,5",
+    "3,5",
+    "3,5"
+   ]
+  ],
+  "nguong": [
+   [
+    "Sinh viên chưa tải game gửi đánh giá",
+    "Từ chối",
+    "HTTP 403: \"Bạn cần tải/chơi game trước khi đánh giá\""
+   ],
+   [
+    "B gửi bình luận chứa từ cấm kèm 1 sao",
+    "Từ chối, giữ đánh giá cũ",
+    "HTTP 400: \"Bình luận chứa từ bị cấm, đánh giá cũ được giữ nguyên\"; số sao của B: 2"
+   ]
+  ],
+  "luc": "23/12/2026 13:29"
+ },
+ {
+  "ma": "TC-13A",
+  "ten": "UC-13: khóa Quản trị viên hoạt động cuối cùng",
+  "nguoi": "Minh",
+  "duLieu": "Chỉ còn một Quản trị viên hoạt động là T (tài khoản U đã khóa). T tự bấm \"Khóa\" tài khoản của mình.",
+  "dong": [
+   [
+    "Phản hồi hệ thống",
+    "-",
+    "Từ chối: cần ít nhất một Quản trị viên",
+    "HTTP 409: \"Cần có ít nhất một Quản trị viên hoạt động\""
+   ],
+   [
+    "Trạng thái tài khoản T",
+    "HoatDong",
+    "HoatDong",
+    "HoatDong"
+   ],
+   [
+    "Phiên đăng nhập của T",
+    "còn",
+    "còn",
+    "còn"
+   ],
+   [
+    "Số dòng nhật ký mới",
+    "0",
+    "0",
+    "0"
+   ]
+  ],
+  "nguong": [
+   [
+    "T hạ quyền chính mình xuống Sinh viên",
+    "Từ chối",
+    "HTTP 409: \"Không thể hạ quyền Quản trị viên hoạt động cuối cùng\""
+   ],
+   [
+    "T khóa một sinh viên",
+    "Chấp nhận",
+    "HTTP 200 (chấp nhận)"
+   ]
+  ],
+  "luc": "23/12/2026 13:29"
+ }
+]
